@@ -12,6 +12,8 @@ Tens **±2 horas** para completar as tarefas obrigatórias. A tarefa extra é um
 ├── app.py            ← Aplicação Flask (rotas a implementar)
 ├── database.py       ← Camada de acesso à BD (a implementar)
 ├── requirements.txt
+├── static/
+│   └── style.css     ← Folha de estilos (podes editar à vontade)
 └── templates/
     ├── base.html     ← Layout base (já implementado)
     ├── list.html     ← Template de listagem (a implementar)
