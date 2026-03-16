@@ -10,7 +10,7 @@ Tens **±2 horas** para completar as tarefas obrigatórias. A tarefa extra é um
 ```
 .
 ├── app.py            ← Aplicação Flask (rotas a implementar)
-├── database.py       ← Camada de acesso à BD (já implementada)
+├── database.py       ← Camada de acesso à BD (a implementar)
 ├── requirements.txt
 └── templates/
     ├── base.html     ← Layout base (já implementado)
@@ -36,13 +36,36 @@ python app.py
 ```
 
 A aplicação fica disponível em **http://127.0.0.1:5000**.  
-A base de dados `catalog.db` é criada automaticamente na primeira execução.
+A base de dados `catalog.db` é criada automaticamente quando corres `python app.py`, **depois de implementares a Tarefa 0**.
 
 > Podes também inicializar a BD manualmente: `python database.py`
 
 ---
 
 ## Tarefas
+
+### Tarefa 0 — Criar a base de dados  *(obrigatória)*
+
+Ficheiro a editar: `database.py` → função `init_db()`
+
+Quero um catálogo de **produtos de hardware** (periféricos, monitores, som, acessórios, etc.).  
+Cada produto deve ter:
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| `id` | inteiro | chave primária auto-incrementada |
+| `name` | texto | nome do produto, obrigatório |
+| `category` | texto | categoria, obrigatório |
+| `price` | decimal | preço em €, obrigatório |
+| `stock` | inteiro | quantidade em stock, default 0 |
+| `description` | texto | descrição curta, opcional |
+| `created_at` | data | preenchida automaticamente pela BD |
+
+- [ ] Escrever o SQL de criação da tabela `products`.
+- [ ] Inserir **pelo menos 8 produtos** de exemplo em categorias variadas.
+- [ ] Correr `python database.py` e confirmar que a BD é criada sem erros.
+
+---
 
 ### Tarefa 1 — Listagem de produtos  *(obrigatória)*
 
@@ -80,17 +103,17 @@ Ficheiros a editar: `app.py` → rota `/product/<id>` e `templates/detail.html`
 
 | Critério | Peso |
 |---|---|
-| Rotas a funcionar corretamente | 30 % |
+| Schema SQL correto e dados de exemplo adequados | 15 % |
+| Rotas a funcionar corretamente | 25 % |
 | Consultas SQL corretas e seguras (sem SQL injection) | 20 % |
 | Templates Jinja2 limpos e funcionais | 20 % |
-| Tratamento de erros (404, etc.) | 15 % |
-| Qualidade e legibilidade do código | 15 % |
+| Tratamento de erros (404, etc.) | 10 % |
+| Qualidade e legibilidade do código | 10 % |
 
 ---
 
 ## Notas
 
-- Não alteres `database.py` nem o schema da BD.
 - Podes adicionar CSS ao `base.html` se quiseres melhorar o aspeto.
 - Faz **commits** à medida que avances — a história de commits também é avaliada.
 - Em caso de dúvida, assume um comportamento razoável e documenta a tua decisão num comentário.
