@@ -52,3 +52,72 @@ main {
 .btn-primary:hover { background: #2563eb; }
 .btn-secondary { background: #e2e8f0; color: #475569; }
 .btn-secondary:hover { background: #cbd5e1; }
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+thead {
+    background: #e2e8f0;
+}
+
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+}
+
+th {
+    font-weight: 600;
+    color: #334155;
+}
+
+tr {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:last-child {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f1f5f9;
+}
+
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+.stock-ok {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.stock-empty {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+
+
+h1 {
+    margin-bottom: 1rem;
+}
+
+h2 {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: #475569;
+}

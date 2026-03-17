@@ -3,41 +3,44 @@
 {% block title %}Produtos{% endblock %}
 
 {% block content %}
-<!--
-    TAREFA 1 — Preenche este template.
 
-    A variável "products" é uma lista de linhas da BD.
-    Cada produto tem os campos:
-        id, name, category, price, stock, description, created_at
+<h1>Produtos</h1>
 
-    O que tens de fazer:
-        1. Mostrar o número total de produtos encontrados.
-        2. Renderizar uma tabela (ou cards) com: nome, categoria, preço e stock.
-        3. O nome de cada produto deve ser um link para /product/<id>.
-        4. (EXTRA) Mostrar um formulário de filtro por categoria no topo da página.
+<h2>Total de produtos: {{ products|length }}</h2>
 
-    Remove este comentário quando terminares.
--->
+<!-- Filtro por categoria (extra) -->
+<form method="get" action="/">
+    <label>Filtrar por categoria:</label>
+    <input type="text" name="category" placeholder="Ex: Periféricos">
+    <button type="submit">Filtrar</button>
+</form>
 
-<body>
+<br>
 
-<h1>Products</h1>
-<h2>Total Products: {{total}} </h2>
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Preço (€)</th>
+            <th>Stock</th>
+        </tr>
+    </thead>
 
-<table>
-    {% for item in products %}
-    <tr>
-        <td><a href="/product/{{item.id}}">{{ item.name }}</a></td> 
-        <td>{{ item.categorty }}</td>
-        <td>{{ item.price }}</td>
-        <td>{{ item.stock }}</td>
-    </tr>
-    {% endfor %}
+    <tbody>
+        {% for item in products %}
+        <tr>
+            <td>
+                <a href="/product/{{ item.id }}">
+                    {{ item.name }}
+                </a>
+            </td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.price }}</td>
+            <td>{{ item.stock }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
 </table>
 
-</body>
-
-<p style="color:#ef4444; font-weight:600; margin-top:2rem;">
-    ⚠️ Template por implementar — ver comentário acima e as instruções no README.
-</p>
 {% endblock %}
