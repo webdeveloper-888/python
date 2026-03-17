@@ -24,8 +24,15 @@ if not os.path.exists(os.path.join(os.path.dirname(__file__), "catalog.db")):
 # ---------------------------------------------------------------------------
 @app.route("/")
 def product_list():
-    # TODO: implementa esta rota
-    pass
+    conn=get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM products ORDER BY name")
+    products = cursor.fetchall()
+    cursor.close()
+    conn.close()
+    total=len(products)
+    return render_template("list.html", products=products, total=total)
+    
 
 
 # ---------------------------------------------------------------------------
@@ -37,10 +44,33 @@ def product_list():
 #   3. Se não existir, devolve 404 (usa abort(404))
 #   4. Renderiza o template "detail.html" passando o produto
 # ---------------------------------------------------------------------------
+'''@app.route("/product/<int:product_id>")
+def product_detail(product_id):
+    conn=get_db()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT * FROM products WHERE id = ?",(product_id))   
+        product = cursor.fetchone()
+    except:
+        raise abort(404)
+    cursor.close()
+    conn.close()
+    return render_template("detail.html", product=product)'''
+
 @app.route("/product/<int:product_id>")
 def product_detail(product_id):
-    # TODO: implementa esta rota
-    pass
+    conn = get_db()
+    product = conn.execute(
+        "SELECT * FROM products WHERE id = ?", (product_id,)
+    ).fetchone()
+    if product is None:
+        abort(404)
+    if (product["stock"] > 0):
+        message= "Disponível"
+    else:
+        message= "Não disponível"
+    conn.close()
+    return render_template("detail.html", product=product, message=message)
 
 
 # ---------------------------------------------------------------------------

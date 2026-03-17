@@ -12,22 +12,28 @@ def get_db():
 
 
 def init_db():
-    """
-    TAREFA 0 — Cria as tabelas e insere dados de exemplo.
-
-    Requisitos da tabela 'products':
-        - id          → chave primária, inteiro auto-incrementado
-        - name        → texto, obrigatório
-        - category    → texto, obrigatório  (ex: 'Periféricos', 'Monitores', 'Áudio', …)
-        - price       → número decimal, obrigatório
-        - stock       → inteiro, obrigatório, default 0
-        - description → texto, opcional
-        - created_at  → data de criação, preenchida automaticamente pela BD
-
-    Insere pelo menos 8 produtos de exemplo em categorias variadas.
-    """
-    # TODO: implementa a criação da tabela e a inserção dos dados de exemplo
-    pass
+    conn = get_db()
+    conn.executescript("""
+    CREATE TABLE products(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(100) NOT NULL,
+    category VARCHAR (100) NOT NULL,
+    price float NOT NULL,
+    stock integer NOT NULL DEFAULT(0),
+    description VARCHAR(100),
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP
+    );
+    INSERT INTO products (name, category, price, stock, description) VALUES ("peça1", "Periféricos",0.5 ,10,"bla");
+    INSERT INTO products (name, category, price, stock, description) VALUES ("peça2", "Periféricos",0.5 ,10,"bla");
+    INSERT INTO products (name, category, price, stock, description) VALUES ("peça3", "Periféricos",0.5 ,9,"bla");
+    INSERT INTO products (name, category, price, stock, description) VALUES ("peça4", "Audio",20.1 ,20,"bla");
+    INSERT INTO products (name, category, price, stock) VALUES ("peça5", "Periféricos",0.5 ,10);
+    INSERT INTO products (name, category, price, stock, description) VALUES ("peça6", "Monitores",0.5 ,10,"bla");
+    INSERT INTO products (name, category, price, stock, description) VALUES ("peça7", "Monitores",0.5 ,10,"bla");
+    INSERT INTO products (name, category, price, stock, description) VALUES ("peça8", "Monitores",0.5 ,10,"bla");
+    """)
+    conn.commit()
+    conn.close()
 
 
 if __name__ == "__main__":

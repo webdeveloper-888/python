@@ -19,6 +19,25 @@
     Remove este comentário quando terminares.
 -->
 
+<body>
+
+<h1>Product Description</h1>
+
+<table>
+    <tr>
+        <td> ID: {{ product.id }} <br>
+         Nome: {{ product.name }} <br>
+         Categoria: {{ product.category }} <br>
+         Preço: {{ product.price }} € <br>
+         Stock: {{ product.stock}}         {{message}}<br>
+         Description: {{ product.description }} <br>
+         Data de criação: {{ product.created_at }}</td>
+    </tr>
+</table>
+        <button><a href="/"> Go back </a></button> 
+</body>
+
+
 <p style="color:#ef4444; font-weight:600; margin-top:2rem;">
     ⚠️ Template por implementar — ver comentário acima e as instruções no README.
 </p>
